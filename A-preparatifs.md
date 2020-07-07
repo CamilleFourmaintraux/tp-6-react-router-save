@@ -34,4 +34,4 @@ Le résultat attendu est le suivant :
 <a href="images/screen/screen-00.png"><img src="images/readme/screen-00.png" ></a>
 
 ## Étape suivante <!-- omit in toc -->
-Si tout fonctionne, vous pouvez passer à l'étape suivante : [B. Les bases de Redux](B-les-bases.md)
+Si tout fonctionne, vous pouvez passer à l'étape suivante : [B. Navigation simple](B-navigation-simple.md)
