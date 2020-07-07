@@ -18,5 +18,6 @@ Dans ce cas ce n'est pas un composant `<Link>` que l'on va utiliser mais un **ac
 Utilisez l'action creator `push` pour rediriger l'utilisateur après la l'enregistrement d'une vidéo depuis le `VideoForm`.
 
 Voilà c'est terminé !
+
 <img src="images/readme/resultat-final.gif" />
 
