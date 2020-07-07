@@ -1,12 +1,17 @@
 import React, { Component } from 'react';
-import CommentForm from './CommentForm';
-import CommentRenderer from './CommentRenderer';
+import CommentForm from '../components/CommentForm';
+import CommentRenderer from '../components/CommentRenderer';
+import { connect } from 'react-redux';
+import {
+	fetchVideo,
+	fetchComments,
+	postComment,
+	postLike,
+	postDislike,
+} from '../actions/videos';
+import { push } from '../actions/navigation';
 
-export default class VideoDetail extends Component {
-	state = {
-		video: null,
-		comments: [],
-	};
+class VideoDetail extends Component {
 	player = null;
 
 	componentDidMount() {
@@ -16,19 +21,15 @@ export default class VideoDetail extends Component {
 	}
 
 	fetchDetail() {
-		fetch(`http://localhost:8080/api/videos/${this.props.params.id}`)
-			.then(response => response.json())
-			.then(video => this.setState({ video }));
+		this.props.fetchVideo(this.props.params.id);
 	}
 
 	fetchComments() {
-		fetch(`http://localhost:8080/api/videos/${this.props.params.id}/comments`)
-			.then(response => response.json())
-			.then(comments => this.setState({ comments }));
+		this.props.fetchComments(this.props.params.id);
 	}
 
 	render() {
-		const { video, comments } = this.state;
+		const { video, comments } = this.props;
 		if (!video) {
 			return <div className="videoDetail is-loading"></div>;
 		}
@@ -74,24 +75,21 @@ export default class VideoDetail extends Component {
 	}
 
 	handleLikeClick() {
-		fetch(`http://localhost:8080/api/videos/${this.props.params.id}/likes`, {
-			method: 'POST',
-		}).then(() => this.fetchDetail());
+		this.props.postLike(this.props.params.id);
 	}
 
 	handleDislikeClick() {
-		fetch(`http://localhost:8080/api/videos/${this.props.params.id}/dislikes`, {
-			method: 'POST',
-		}).then(() => this.fetchDetail());
+		this.props.postDislike(this.props.params.id);
 	}
 
 	handleCommentSubmit(newComment) {
-		return fetch(
-			`http://localhost:8080/api/videos/${this.props.params.id}/comments`,
-			{
-				method: 'POST',
-				body: JSON.stringify(newComment),
-			}
-		).then(() => this.fetchComments());
+		return this.props.postComment(this.props.params.id, newComment);
 	}
 }
+export default connect(
+	state => ({
+		video: state.video,
+		comments: state.comments,
+	}),
+	{ fetchVideo, fetchComments, postComment, postLike, postDislike, push }
+)(VideoDetail);
