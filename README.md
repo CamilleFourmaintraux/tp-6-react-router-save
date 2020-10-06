@@ -11,4 +11,4 @@ Pour plus de clarté, les instructions du TP se trouvent dans des fichiers disti
 
 1. [A. Préparatifs](A-preparatifs.md)
 2. [B. Navigation simple](B-navigation-simple.md)
-3. [C. Les action creators de navigation](C-action-creators.md)
+3. [C. Pour aller plus loin : Les action creators de navigation](C-action-creators.md)
