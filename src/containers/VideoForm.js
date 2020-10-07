@@ -11,12 +11,14 @@ class VideoForm extends Component {
 	handleSubmit(event) {
 		event.preventDefault();
 		this.props
-			.postVideo(
-				this.titleInput.value,
-				this.descriptionInput.value,
-				this.thumbnailInput.value
+			.dispatch(
+				postVideo(
+					this.titleInput.value,
+					this.descriptionInput.value,
+					this.thumbnailInput.value
+				)
 			)
-			.then(({ id }) => this.props.push('detail', { id }));
+			.then(({ id }) => this.props.dispatch(push('detail', { id })));
 	}
 
 	render() {
@@ -59,9 +61,6 @@ class VideoForm extends Component {
 		);
 	}
 }
-export default connect(
-	state => ({
-		isLoading: state.newVideo.isLoading,
-	}),
-	{ postVideo, push }
-)(VideoForm);
+export default connect(state => ({
+	isLoading: state.newVideo.isLoading,
+}))(VideoForm);

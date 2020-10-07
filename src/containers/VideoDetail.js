@@ -21,11 +21,11 @@ class VideoDetail extends Component {
 	}
 
 	fetchDetail() {
-		this.props.fetchVideo(this.props.params.id);
+		this.props.dispatch(fetchVideo(this.props.params.id));
 	}
 
 	fetchComments() {
-		this.props.fetchComments(this.props.params.id);
+		this.props.dispatch(fetchComments(this.props.params.id));
 	}
 
 	render() {
@@ -36,7 +36,10 @@ class VideoDetail extends Component {
 		const { title, description, file, likes, dislikes } = video;
 		return (
 			<div className="videoDetail">
-				<button className="backButton" onClick={() => this.props.push('list')}>
+				<button
+					className="backButton"
+					onClick={() => this.props.dispatch(push('list'))}
+				>
 					&lt; Retour
 				</button>
 				<video
@@ -75,21 +78,18 @@ class VideoDetail extends Component {
 	}
 
 	handleLikeClick() {
-		this.props.postLike(this.props.params.id);
+		this.props.dispatch(postLike(this.props.params.id));
 	}
 
 	handleDislikeClick() {
-		this.props.postDislike(this.props.params.id);
+		this.props.dispatch(postDislike(this.props.params.id));
 	}
 
 	handleCommentSubmit(newComment) {
-		return this.props.postComment(this.props.params.id, newComment);
+		return this.props.dispatch(postComment(this.props.params.id, newComment));
 	}
 }
-export default connect(
-	state => ({
-		video: state.video,
-		comments: state.comments,
-	}),
-	{ fetchVideo, fetchComments, postComment, postLike, postDislike, push }
-)(VideoDetail);
+export default connect(state => ({
+	video: state.video,
+	comments: state.comments,
+}))(VideoDetail);
