@@ -2,13 +2,13 @@
 
 # D. La navigation vers VideoDetail  <!-- omit in toc -->
 
-## Sommaire <!-- omit in toc -->
-- [D.1. Remplacement des liens de VideoList](#d1-remplacement-des-liens-de-videolist)
-- [D.2. Adaptation de VideoDetail](#d2-adaptation-de-videodetail)
-
 **Maintenant que l'on est capables de gérer une navigation "simple", d'une page vers une autre, voyons comment mettre en place une navigation un peu plus complexe, avec passage de paramètres.**
 
 **C'est parti donc pour la navigation `VideoList` <-> `VideoDetail` !**
+
+## Sommaire <!-- omit in toc -->
+- [D.1. Remplacement des liens de VideoList](#d1-remplacement-des-liens-de-videolist)
+- [D.2. Adaptation de VideoDetail](#d2-adaptation-de-videodetail)
 
 
 ## D.1. Remplacement des liens de VideoList
