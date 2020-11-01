@@ -1,24 +1,24 @@
 import { createRef, Component } from 'react';
-import { postVideo } from '../actions/videos';
-import { push } from '../actions/navigation';
-import { connect } from 'react-redux';
 
-class VideoForm extends Component {
+export default class VideoForm extends Component {
+	state = {
+		isLoading: false,
+	};
 	titleInput = createRef();
 	descriptionInput = createRef();
 	thumbnailInput = createRef();
 
 	handleSubmit(event) {
 		event.preventDefault();
-		this.props
-			.dispatch(
-				postVideo(
-					this.titleInput.current.value,
-					this.descriptionInput.current.value,
-					this.thumbnailInput.current.value
-				)
-			)
-			.then(({ id }) => this.props.dispatch(push('detail', { id })));
+		this.setState({ isLoading: true });
+		const body = JSON.stringify({
+			title: this.titleInput.current.value,
+			description: this.descriptionInput.current.value,
+			thumbnail: this.thumbnailInput.current.value,
+		});
+		fetch(`http://localhost:8080/api/videos`, { method: 'POST', body })
+			.then(response => response.json())
+			.then(({ id }) => this.props.push('detail', { id }));
 	}
 
 	render() {
@@ -44,13 +44,10 @@ class VideoForm extends Component {
 					</small>
 				</label>
 				<input required type="text" id="thumbnail" ref={this.thumbnailInput} />
-				<button type="submit" disabled={this.props.isLoading}>
-					{!this.props.isLoading ? 'Envoyer' : 'Loading...'}
+				<button type="submit" disabled={this.state.isLoading}>
+					{!this.state.isLoading ? 'Envoyer' : 'Loading...'}
 				</button>
 			</form>
 		);
 	}
 }
-export default connect(state => ({
-	isLoading: state.newVideo.isLoading,
-}))(VideoForm);
