@@ -1,21 +1,21 @@
-import React, { Component } from 'react';
+import { createRef, Component } from 'react';
 import { postVideo } from '../actions/videos';
 import { push } from '../actions/navigation';
 import { connect } from 'react-redux';
 
 class VideoForm extends Component {
-	titleInput = null;
-	descriptionInput = null;
-	thumbnailInput = null;
+	titleInput = createRef();
+	descriptionInput = createRef();
+	thumbnailInput = createRef();
 
 	handleSubmit(event) {
 		event.preventDefault();
 		this.props
 			.dispatch(
 				postVideo(
-					this.titleInput.value,
-					this.descriptionInput.value,
-					this.thumbnailInput.value
+					this.titleInput.current.value,
+					this.descriptionInput.current.value,
+					this.thumbnailInput.current.value
 				)
 			)
 			.then(({ id }) => this.props.dispatch(push('detail', { id })));
@@ -25,19 +25,14 @@ class VideoForm extends Component {
 		return (
 			<form className="videoForm" onSubmit={event => this.handleSubmit(event)}>
 				<label htmlFor="title">Titre</label>
-				<input
-					required
-					type="text"
-					id="title"
-					ref={el => (this.titleInput = el)}
-				/>
+				<input required type="text" id="title" ref={this.titleInput} />
 				<label htmlFor="description">Description</label>
 				<textarea
 					required
 					id="description"
 					cols="30"
 					rows="10"
-					ref={el => (this.descriptionInput = el)}
+					ref={this.descriptionInput}
 				></textarea>
 				<label htmlFor="thumbnail">
 					Vignette
@@ -48,12 +43,7 @@ class VideoForm extends Component {
 						</a>
 					</small>
 				</label>
-				<input
-					required
-					type="text"
-					id="thumbnail"
-					ref={el => (this.thumbnailInput = el)}
-				/>
+				<input required type="text" id="thumbnail" ref={this.thumbnailInput} />
 				<button type="submit" disabled={this.props.isLoading}>
 					{!this.props.isLoading ? 'Envoyer' : 'Loading...'}
 				</button>

@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { createRef, Component } from 'react';
 import CommentForm from '../components/CommentForm';
 import CommentRenderer from '../components/CommentRenderer';
 import { connect } from 'react-redux';
@@ -12,7 +12,7 @@ import {
 import { push } from '../actions/navigation';
 
 class VideoDetail extends Component {
-	player = null;
+	player = createRef();
 
 	componentDidMount() {
 		this.fetchDetail();
@@ -47,10 +47,10 @@ class VideoDetail extends Component {
 					height="400"
 					controls
 					src={'./uploads/' + file}
-					ref={el => (this.player = el)}
+					ref={this.player}
 				></video>
-				<button onClick={() => this.player.play()}>play</button>
-				<button onClick={() => this.player.pause()}>pause</button>
+				<button onClick={() => this.player.current.play()}>play</button>
+				<button onClick={() => this.player.current.pause()}>pause</button>
 				<header>
 					<h1>{title}</h1>
 					<div className="likesContainer">
