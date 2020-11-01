@@ -1,32 +1,27 @@
-import { Component } from 'react';
+import { useState } from 'react';
 import VideoList from './VideoList';
 import VideoDetail from './VideoDetail';
 import VideoForm from './VideoForm';
 
-export default class Navigator extends Component {
-	state = {
-		currentPage: 'list',
+export default function Navigator() {
+	const [{ currentPage, params }, setState] = useState({
+		currentPage: 'form',
 		params: {},
-	};
+	});
 
-	constructor(...args) {
-		super(...args);
-		this.push = this.push.bind(this);
+	function push(page, params = {}) {
+		setState({
+			currentPage: page,
+			params,
+		});
 	}
-
-	render() {
-		switch (this.state.currentPage) {
-			case 'list':
-				return <VideoList push={this.push} params={this.state.params} />;
-			case 'detail':
-				return <VideoDetail push={this.push} params={this.state.params} />;
-			case 'form':
-				return <VideoForm push={this.push} params={this.state.params} />;
-		}
-		return null;
+	switch (currentPage) {
+		case 'list':
+			return <VideoList push={push} params={params} />;
+		case 'detail':
+			return <VideoDetail push={push} params={params} />;
+		case 'form':
+			return <VideoForm push={push} params={params} />;
 	}
-
-	push(screen, params = {}) {
-		this.setState({ currentPage: screen, params: params });
-	}
+	return null;
 }
