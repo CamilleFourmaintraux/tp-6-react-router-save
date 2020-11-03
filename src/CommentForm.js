@@ -1,23 +1,25 @@
 import { useState } from 'react';
 
 export default function CommentsForm({ onSubmit }) {
+	// gestion de la valeur saisie
 	const [content, setContent] = useState('');
-	const [isLoading, setIsLoading] = useState(false);
-
 	function handleInputChange(event) {
 		event.preventDefault();
 		setContent(event.target.value);
 	}
+
+	// gestion du submit
+	const [isLoading, setIsLoading] = useState(false);
 	function handleSubmit(event) {
 		event.preventDefault();
-
-		const newComment = { content };
 		setIsLoading(true);
+		const newComment = { content };
 		onSubmit(newComment).then(() => {
 			setIsLoading(false);
 			setContent('');
 		});
 	}
+
 	return (
 		<form className="commentForm" onSubmit={handleSubmit}>
 			<textarea

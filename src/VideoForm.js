@@ -1,10 +1,11 @@
 import { useState, useRef } from 'react';
 
 export default function VideoForm({ push }) {
-	const [isLoading, setIsLoading] = useState(false);
 	const titleInput = useRef(null),
 		descriptionInput = useRef(null),
 		thumbnailInput = useRef(null);
+
+	const [isLoading, setIsLoading] = useState(false);
 
 	function handleSubmit(event) {
 		event.preventDefault();

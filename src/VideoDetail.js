@@ -10,7 +10,7 @@ export default function VideoDetail({ push, params: { id } }) {
 	useEffect(() => {
 		fetchDetail();
 		fetchComments();
-	}, []);
+	}, [id]);
 
 	function fetchDetail() {
 		fetch(`http://localhost:8080/api/videos/${id}`)

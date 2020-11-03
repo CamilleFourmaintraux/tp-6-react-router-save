@@ -8,7 +8,7 @@ export default function VideoList({ push }) {
 		fetch('http://localhost:8080/api/videos')
 			.then(response => response.json())
 			.then(setVideos);
-	}, []);
+	}, []); // équivalent du componentDidMount
 
 	return (
 		<div className="container">
