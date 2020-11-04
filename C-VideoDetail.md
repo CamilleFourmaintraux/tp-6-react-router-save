@@ -1,17 +1,17 @@
 <img src="images/readme/header-small.jpg" >
 
-# D. La navigation vers VideoDetail  <!-- omit in toc -->
+# C. La navigation vers VideoDetail  <!-- omit in toc -->
 
 **Maintenant que l'on est capables de gérer une navigation "simple", d'une page vers une autre, voyons comment mettre en place une navigation un peu plus complexe, avec passage de paramètres.**
 
 **C'est parti donc pour la navigation `VideoList` <-> `VideoDetail` !**
 
 ## Sommaire <!-- omit in toc -->
-- [D.1. Remplacement des liens de VideoList](#d1-remplacement-des-liens-de-videolist)
-- [D.2. Adaptation de VideoDetail](#d2-adaptation-de-videodetail)
+- [C.1. Remplacement des liens de VideoList](#c1-remplacement-des-liens-de-videolist)
+- [C.2. Adaptation de VideoDetail](#c2-adaptation-de-videodetail)
 
 
-## D.1. Remplacement des liens de VideoList
+## C.1. Remplacement des liens de VideoList
 Pour passer de la liste à la page de détail, on va utiliser le composant `<Link>`. Cela va nous permettre d'alléger le code de la `VideoList`.
 
 1. **Dans `VideoList` commencez par supprimer la prop `onClick`** des `VideoThumbnail` :
@@ -30,7 +30,7 @@ A ce stade, lorsqu'on clique sur une vignette, la `VideoList` disparaît mais le
 
 Voyons **pourquoi** et **comment** y remédier.
 
-## D.2. Adaptation de VideoDetail
+## C.2. Adaptation de VideoDetail
 Pour le chargement des données de la vidéo et des commentaires, `VideoDetail` utilise la prop `props.params.id` qui était jusque là passée par notre `Navigator` "maison".
 
 Puisqu'on est passé maintenant à React Router, **cette prop n'existe plus**, et il faut donc changer la façon de récupérer l'id de la vidéo.

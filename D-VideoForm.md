@@ -1,6 +1,6 @@
 <img src="images/readme/header-small.jpg" >
 
-# E. Naviguer en programmation : VideoForm  <!-- omit in toc -->
+# D. Naviguer en programmation : VideoForm  <!-- omit in toc -->
 
 On sait maintenant déclencher une navigation au clic sur un lien grâce au composant `<Link>` (ou `NavLink`). Mais parfois on a besoin de **changer de page en programmation, sans que l'utilisateur clique sur un lien**, comme par exemple après la soumission d'un formulaire (_exemple pris au hasard_ :innocent:).
 
