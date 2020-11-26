@@ -52,7 +52,7 @@ export default function VideoDetail({ push, params: { id } }) {
 				style={{ width: '100%', backgroundColor: 'black' }}
 				height="400"
 				controls
-				src={'/uploads/' + file}
+				src={'./uploads/' + file}
 				ref={player}
 			></video>
 			<button onClick={() => player.current.play()}>play</button>
