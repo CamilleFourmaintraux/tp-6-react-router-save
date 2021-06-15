@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function CommentsForm({ onSubmit }) {
+export default function CommentForm({ onSubmit }) {
 	// gestion de la valeur saisie
 	const [content, setContent] = useState('');
 	function handleInputChange(event) {
