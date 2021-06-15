@@ -15,7 +15,7 @@ _**Comme vu en cours, [React Router](https://reactrouter.com/) est une librairie
 
 On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wiki/Lien_profond)** ou encore les **boutons précédent/suivant** du navigateur ce qui est un gros plus (_pour ne pas dire un indispensable_) pour une SPA !
 
-1. Comme React Router peut s'utiliser aussi bien côté dev mobile (React Native) que web (React), on va ici utiliser la version de React Router spécialisée dans la gestion du DOM : [`react-router-dom`](https://www.npmjs.com/package/react-router-dom)<br>
+1. Comme React Router peut s'utiliser aussi bien côté dev mobile (React Native) que web (React), on doit choisir la version de React Router qu'on va utiliser. Ici on utilise la version spécialisée dans la gestion du DOM : [`react-router-dom`](https://www.npmjs.com/package/react-router-dom)<br>
 
 	```bash
 	npm i react-router-dom
@@ -23,7 +23,7 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 
 	> _**NB :** pensez à stopper la compilation (`npm run watch`) le temps de l'install et à la relancer ensuite, une fois `react-router-dom` installé_
 
-2. **Avant d'utiliser react-router il nous reste à encapsuler notre application dans un `BrowserRouter`.** Dans le fichier `app.js`, englobez le `Menu` et le `Navigator` comme ceci :
+2. **Avant d'utiliser react-router il faut encapsuler notre application dans un `BrowserRouter`.** Dans le fichier `app.js`, englobez le `Menu` et le `Navigator` comme ceci :
 	```jsx
 	import { BrowserRouter } from 'react-router-dom';
 
@@ -38,7 +38,7 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 
 ## B.2. Adaptation du Navigator
 
-Maintenant que `react-router-dom` est intégré dans notre application on va transformer le `Navigator`. En effet, plutôt que de gérer nous-même la page à afficher, on va s'appuyer sur les composant fournis par React Router.
+Maintenant que `react-router-dom` est intégré dans notre application on va pouvoir transformer notre composant `Navigator`. En effet, plutôt que de gérer nous-même la page à afficher, on va s'appuyer sur les composant fournis par React Router.
 
 1. **Commencez par remplacer le contenu du `Navigator` :** dans la méthode `render()` utilisez les composants `<Switch>` et `<Route>` de `react-router-dom` pour configurer le routing de l'application :
 	- une **Route** d'URL **"/"** associée à `VideoList`
@@ -50,7 +50,7 @@ Maintenant que `react-router-dom` est intégré dans notre application on va tra
 
 Rechargez la page, par défaut la `VideoList` doit s'afficher.
 
-En revanche **la navigation de page en page ne fonctionne plus**. _\*tristesse\*_ :(
+En revanche **la navigation de page en page ne fonctionne plus**. _\*tristesse\*_ 😢
 
 <img src="images/readme/nav-error.png" />
 

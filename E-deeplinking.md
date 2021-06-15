@@ -8,15 +8,20 @@ En effet, si vous vous rendez directement sur http://localhost:8000/videos/2 dan
 
 <img src="images/readme/404-error.png" />
 
-En fait, lorsque vous lancez la requête en entrant cette URL dans la barre d'adresse du navigateur, le serveur http lancé avec `npx serve` cherche par défaut à trouver un fichier `2.html` dans le sous-dossier `/videos/` ou bien un fichier `index.html` dans un sous dossier `/videos/2/`. Autant dire que ça n'a aucune chance de fonctionner comme ça.
+En fait, lorsque vous lancez la requête en entrant cette URL dans la barre d'adresse du navigateur, le serveur http lancé avec `npm start` cherche par défaut à trouver un fichier `2.html` dans le sous-dossier `/videos/` ou bien un fichier `index.html` dans un sous dossier `/videos/2/`. Autant dire que ça n'a aucune chance de fonctionner comme ça.
 
-Heureusement `npx serve` dispose d'une option (`-s`) qui permet de rediriger toutes les 404 vers l'index : ainsi notre JS se chargera et React-router pourra déterminer -tout seul comme un grand- quelle page afficher grâce à l'URL courante.
+Heureusement `webpack-dev-server` (_que l'on utilise quand on lance `npm start` - cf. `package.json`_) dispose d'une option `--history-api-fallback` (cf. https://github.com/webpack/webpack-cli/blob/master/SERVE-OPTIONS.md) qui permet de rediriger toutes les 404 vers le `index.html` de la racine : ainsi notre JS se chargera et React-router pourra déterminer -tout seul comme un grand- quelle page afficher grâce à l'URL courante.
 
-1. **Stoppez le serveur HTTP `npx serve -l 8000` et relancez le avec cette fois l'option `-s` :**
+1. **Stoppez le serveur webpack `npm start`**
+2. **Ajoutez l'option `--history-api-fallback` dans le script `start` du `package.json` :**
 	```bash
-	npx serve -s -l 8000
+	"start": "webpack serve --hot --mode=development --history-api-fallback"
 	```
-2. **Rechargez la page : la 404 a disparu, mais par contre le site est cassé...** En effet si vous regardez dans la console du navigateur vous verrez une erreur sur le fichier `app.bundle.js`.
+3. **Relancez le serveur webpack :**
+	```bash
+	npm start
+	```
+4. **Rechargez la page : la 404 a disparu, youpi ! Mais par contre le site est cassé...** En effet si vous regardez dans la console du navigateur vous verrez une erreur sur le fichier `app.bundle.js`.
 
 	<img src="images/readme/appbundle-error.png" />
 
@@ -32,11 +37,11 @@ Heureusement `npx serve` dispose d'une option (`-s`) qui permet de rediriger tou
 	```
 	Du coup, quand vous accédez à http://localhost:8000/videos/2, le navigateur va aller chercher les css et js en relatif dans un sous-dossier `/videos`.
 
-	Hors comme on l'a dit tout à l'heure, sur le serveur il n'y a pas de dossier `/videos/images/`, ni de dossiers `/videos/css/` ou `/videos/build/`, la commande `npx serve` traite donc toutes ces requêtes (_icon, css, et js_) comme des erreurs 404. Hors grâce à l'option `-s` que l'on vient d'ajouter, au lieu de retourner une 404, c'est le fichier `index.html` qui est renvoyé par le serveur !
+	Hors comme on l'a dit tout à l'heure, sur le serveur il n'y a pas de dossier `/videos/images/`, ni de dossiers `/videos/css/` ou `/videos/build/`, la commande `npm start` traite donc toutes ces requêtes (_icon, css, et js_) comme des erreurs 404. Hors grâce à l'option `--history-api-fallback` que l'on vient d'ajouter, au lieu de retourner une 404, c'est le fichier `index.html` qui est renvoyé par le serveur !
 
-	Et donc quand le navigateur charge `/videos/build/app.bundle.js` il reçoit en retour le contenu du `index.html`, **ce qui explique notre erreur JS dans la console**...
+	Et du coup, quand le navigateur charge `/videos/build/app.bundle.js` il reçoit en retour le contenu du `index.html`, **ce qui explique notre erreur JS dans la console**...
 
-3. La solution est en fait assez simple : **remplacez toutes les URL relatives du fichier `index.html` par des URL absolues** (_elles doivent commencer par un `/`_)
+5. Le problème semble compliqué mais la solution est en fait assez simple : **remplacez toutes les URL relatives indiquées dans le fichier `index.html` (_css, images, js_) par des URL absolues** (_elles doivent commencer par un `/`_)
 
 A partir de maintenant, vous pouvez en principe charger le site depuis n'importe quelle URL ! youpi. Merci le deep linking !
 
