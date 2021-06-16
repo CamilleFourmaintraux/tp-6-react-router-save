@@ -21,7 +21,7 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 	npm i react-router-dom
 	```
 
-	> _**NB :** pensez à stopper la compilation (`npm run watch`) le temps de l'install et à la relancer ensuite, une fois `react-router-dom` installé_
+	> _**NB :** pensez à stopper le serveur de dev de webpack (`npm start`) le temps de l'install et à le relancer ensuite, une fois `react-router-dom` installé_
 
 2. **Avant d'utiliser react-router il faut encapsuler notre application dans un `BrowserRouter`.** Dans le fichier `app.js`, englobez le `Menu` et le `Navigator` comme ceci :
 	```jsx
