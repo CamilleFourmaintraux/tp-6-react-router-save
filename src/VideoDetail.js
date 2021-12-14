@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import CommentForm from './CommentForm';
 import CommentRenderer from './CommentRenderer';
 
-export default function VideoDetail({ push, params: { id } }) {
+export default function VideoDetail({ navigate, params: { id } }) {
 	const [video, setVideo] = useState(null);
 	const [comments, setComments] = useState([]);
 	const player = useRef(null);
@@ -45,7 +45,7 @@ export default function VideoDetail({ push, params: { id } }) {
 	const { title, description, file, likes, dislikes } = video;
 	return (
 		<div className="videoDetail">
-			<button className="backButton" onClick={() => push('list')}>
+			<button className="backButton" onClick={() => navigate('list')}>
 				&lt; Retour
 			</button>
 			<video

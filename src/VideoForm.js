@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 
-export default function VideoForm({ push }) {
+export default function VideoForm({ navigate }) {
 	const titleInput = useRef(null),
 		descriptionInput = useRef(null),
 		thumbnailInput = useRef(null);
@@ -17,7 +17,7 @@ export default function VideoForm({ push }) {
 		});
 		fetch(`http://localhost:8080/api/videos`, { method: 'POST', body })
 			.then(response => response.json())
-			.then(({ id }) => push('detail', { id }));
+			.then(({ id }) => navigate('detail', { id }));
 	}
 
 	return (

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import VideoThumbnail from './VideoThumbnail';
 
-export default function VideoList({ push }) {
+export default function VideoList({ navigate }) {
 	const [videos, setVideos] = useState([]);
 
 	useEffect(() => {
@@ -18,7 +18,7 @@ export default function VideoList({ push }) {
 			<div className={`videoList ${videos?.length ? '' : 'is-loading'}`}>
 				{videos.map(video => (
 					<VideoThumbnail
-						onClick={() => push('detail', { id: video.id })}
+						onClick={() => navigate('detail', { id: video.id })}
 						video={video}
 						key={video.id}
 					/>

@@ -9,7 +9,7 @@ export default function Navigator() {
 		params: {},
 	});
 
-	function push(page, params = {}) {
+	function navigate(page, params = {}) {
 		setState({
 			currentPage: page,
 			params,
@@ -17,11 +17,11 @@ export default function Navigator() {
 	}
 	switch (currentPage) {
 		case 'list':
-			return <VideoList push={push} params={params} />;
+			return <VideoList navigate={navigate} params={params} />;
 		case 'detail':
-			return <VideoDetail push={push} params={params} />;
+			return <VideoDetail navigate={navigate} params={params} />;
 		case 'form':
-			return <VideoForm push={push} params={params} />;
+			return <VideoForm navigate={navigate} params={params} />;
 	}
 	return null;
 }
