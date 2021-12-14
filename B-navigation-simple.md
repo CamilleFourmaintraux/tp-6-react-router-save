@@ -40,7 +40,7 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 
 Maintenant que `react-router-dom` est intégré dans notre application on va pouvoir transformer notre composant `Navigator`. En effet, plutôt que de gérer nous-même la page à afficher, on va s'appuyer sur les composant fournis par React Router.
 
-1. **Commencez par remplacer le contenu du `Navigator` :** dans la méthode `render()` utilisez les composants `<Switch>` et `<Route>` de `react-router-dom` pour configurer le routing de l'application :
+1. **Commencez par remplacer le contenu du `Navigator` :** à la place de notre `switch / case` maison, utilisez les composants `<Switch>` et `<Route>` de `react-router-dom` pour configurer le routing de l'application :
 	- une **Route** d'URL **"/"** associée à `VideoList`
 	- une **Route** d'URL **"/videos/:id"** associée à `VideoDetail`
 	- une **Route** d'URL **"/videos/new"** associée à `VideoForm`
