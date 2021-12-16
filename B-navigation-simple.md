@@ -40,13 +40,13 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 
 Maintenant que `react-router-dom` est intégré dans notre application on va pouvoir transformer notre composant `Navigator`. En effet, plutôt que de gérer nous-même la page à afficher, on va s'appuyer sur les composant fournis par React Router.
 
-1. **Commencez par remplacer le contenu du `Navigator` :** à la place de notre `switch / case` maison, utilisez les composants `<Switch>` et `<Route>` de `react-router-dom` pour configurer le routing de l'application :
+1. **Commencez par remplacer le contenu du `Navigator` :** à la place de notre `switch / case` maison, utilisez les composants `<Routes>` et `<Route>` de `react-router-dom` pour configurer le routing de l'application :
 	- une **Route** d'URL **"/"** associée à `VideoList`
 	- une **Route** d'URL **"/videos/:id"** associée à `VideoDetail`
 	- une **Route** d'URL **"/videos/new"** associée à `VideoForm`
 2. **Supprimez maintenant toute trace de notre gestion "custom" de la navigation :**
 	- supprimez le state local de `Navigator`
-	- supprimez la fonction `push`
+	- supprimez la fonction `navigate` du Navigator
 
 Rechargez la page, par défaut la `VideoList` doit s'afficher.
 
@@ -55,7 +55,7 @@ En revanche **la navigation de page en page ne fonctionne plus**. _\*tristesse\*
 <img src="images/readme/nav-error.png" />
 
 ## B.3. Les composants `<Link>`
-_**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient de casser notre ancien mécanisme de navigation en supprimant le state local du `Navigator` et sa méthode `push` !**_
+_**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient de casser notre ancien mécanisme de navigation en supprimant le state local du `Navigator` et sa méthode `navigate` !**_
 
 **Avant de réparer la navigation `VideoList`->`VideoDetail`, voyons d'abord comment mettre en place une navigation "simple" en permettant à l'utilisateur d'utiliser le menu de navigation (_notre composant `Menu`_) pour passer de la `VideoList` au `VideoForm`.**
 
@@ -68,7 +68,7 @@ _**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient
 	- quand vous changez de page, **l'URL de la page** dans la barre d'adresse du navigateur change aussi ! Incroyable :)
 	- la navigation avec les **boutons "précédent"/"suivant"** du navigateur fonctionne aussi ! 💥 💯
 
-2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reacttraining.com/react-router/web/api/NavLink) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
+2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reactrouter.com/docs/en/v6/api#navlink) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
 
 	Utilisez les boutons précédent/suivant du navigateur, les boutons se mettent à jour tout seul !
 

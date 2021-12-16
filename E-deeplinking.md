@@ -37,7 +37,7 @@ Heureusement `webpack-dev-server` (_que l'on utilise quand on lance `npm start` 
 	```
 	Du coup, quand vous accédez à http://localhost:8000/videos/2, le navigateur va aller chercher les css et js en relatif dans un sous-dossier `/videos`.
 
-	Hors comme on l'a dit tout à l'heure, sur le serveur il n'y a pas de dossier `/videos/images/`, ni de dossiers `/videos/css/` ou `/videos/build/`, la commande `npm start` traite donc toutes ces requêtes (_icon, css, et js_) comme des erreurs 404. Hors grâce à l'option `--history-api-fallback` que l'on vient d'ajouter, au lieu de retourner une 404, c'est le fichier `index.html` qui est renvoyé par le serveur !
+	Or comme on l'a dit tout à l'heure, sur le serveur il n'y a pas de dossier `/videos/images/`, ni de dossiers `/videos/css/` ou `/videos/build/`, la commande `npm start` traite donc toutes ces requêtes (_icon, css, et js_) comme des erreurs 404. Or grâce à l'option `--history-api-fallback` que l'on vient d'ajouter, au lieu de retourner une 404, c'est le fichier `index.html` qui est renvoyé par le serveur !
 
 	Et du coup, quand le navigateur charge `/videos/build/app.bundle.js` il reçoit en retour le contenu du `index.html`, **ce qui explique notre erreur JS dans la console**...
 
