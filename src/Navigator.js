@@ -5,15 +5,12 @@ import VideoForm from './VideoForm';
 
 export default function Navigator() {
 	const [{ currentPage, params }, setState] = useState({
-		currentPage: 'form',
+		currentPage: 'list',
 		params: {},
 	});
 
-	function navigate(page, params = {}) {
-		setState({
-			currentPage: page,
-			params,
-		});
+	function navigate(newPage, newParams = {}) {
+		setState({ currentPage: newPage, params: newParams });
 	}
 	switch (currentPage) {
 		case 'list':
