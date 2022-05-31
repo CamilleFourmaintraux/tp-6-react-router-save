@@ -26,13 +26,12 @@ On va par exemple pouvoir gérer le **[deep linking](https://fr.wikipedia.org/wi
 2. **Avant d'utiliser react-router il faut encapsuler notre application dans un `BrowserRouter`.** Dans le fichier `app.js`, englobez le `Menu` et le `Navigator` comme ceci :
 	```jsx
 	import { BrowserRouter } from 'react-router-dom';
-
-	render(
+	//...
+	root.render(
 		<BrowserRouter>
 			<Menu />
 			<Navigator />
-		</BrowserRouter>,
-		document.querySelector('.appContainer')
+		</BrowserRouter>
 	);
 	```
 
@@ -57,7 +56,7 @@ En revanche **la navigation de page en page ne fonctionne plus**. _\*tristesse\*
 ## B.3. Les composants `<Link>`
 _**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient de casser notre ancien mécanisme de navigation en supprimant le state local du `Navigator` et sa méthode `navigate` !**_
 
-**Avant de réparer la navigation `VideoList`->`VideoDetail`, voyons d'abord comment mettre en place une navigation "simple" en permettant à l'utilisateur d'utiliser le menu de navigation (_notre composant `Menu`_) pour passer de la `VideoList` au `VideoForm`.**
+**Avant de réparer la navigation `VideoList`->`VideoDetail`, voyons d'abord comment mettre en place une navigation un peu plus "simple" en permettant à l'utilisateur d'utiliser le menu de navigation (_notre composant `Menu`_) pour passer de la `VideoList` au `VideoForm`.**
 
 > _**NB :** Je parle ici de navigation "simple" car on n'a pas de passage de paramètre d'une page à l'autre, contrairement à la navigation `VideoList`->`VideoDetail` par exemple, où l'on a besoin de passer à `VideoDetail` l'id de la vidéo à afficher._
 
@@ -68,7 +67,7 @@ _**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient
 	- quand vous changez de page, **l'URL de la page** dans la barre d'adresse du navigateur change aussi ! Incroyable :)
 	- la navigation avec les **boutons "précédent"/"suivant"** du navigateur fonctionne aussi ! 💥 💯
 
-2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reactrouter.com/docs/en/v6/api#navlink) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
+2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reactrouter.com/docs/en/v6/components/nav-link) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
 
 	Utilisez les boutons précédent/suivant du navigateur, les boutons se mettent à jour tout seul !
 
