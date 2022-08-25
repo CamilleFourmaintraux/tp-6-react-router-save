@@ -67,7 +67,7 @@ _**L'impossibilité de changer de page n'a en fait rien de surprenant : on vient
 	- quand vous changez de page, **l'URL de la page** dans la barre d'adresse du navigateur change aussi ! Incroyable :)
 	- la navigation avec les **boutons "précédent"/"suivant"** du navigateur fonctionne aussi ! 💥 💯
 
-2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reactrouter.com/docs/en/v6/components/nav-link) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
+2. **Remplacez maintenant les composants `<Link>` du Menu par des [`<NavLink>`](https://reactrouter.com/docs/en/main/components/nav-link) et observez le résultat :** Les liens restent maintenant activés lorsqu'on se trouve sur la page correspondante.
 
 	Utilisez les boutons précédent/suivant du navigateur, les boutons se mettent à jour tout seul !
 
