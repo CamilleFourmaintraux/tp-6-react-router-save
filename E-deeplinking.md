@@ -12,7 +12,7 @@ En fait, lorsque vous lancez la requête en entrant cette URL dans la barre d'ad
 
 Heureusement `webpack-dev-server` (_que l'on utilise quand on lance `npm start` - cf. `package.json`_) dispose d'une option `--history-api-fallback` (cf. https://github.com/webpack/webpack-cli/blob/master/SERVE-OPTIONS-v4.md) qui permet de rediriger toutes les 404 vers le `index.html` de la racine : ainsi notre JS se chargera et React-router pourra déterminer -tout seul comme un grand- quelle page afficher grâce à l'URL courante.
 
-1. **Stoppez le serveur webpack `npm start`**
+1. **Stoppez le serveur webpack** (<kbd>CTRL</kbd>+<kbd>C</kbd> dans la commande `npm start`)
 2. **Ajoutez l'option `--history-api-fallback` dans le script `start` du `package.json` :**
 	```bash
 	"start": "webpack serve --hot --mode=development --history-api-fallback"
