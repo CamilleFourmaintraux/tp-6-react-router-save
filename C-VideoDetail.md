@@ -35,7 +35,7 @@ Pour le chargement des données de la vidéo et des commentaires, `VideoDetail` 
 
 Puisqu'on est passé maintenant à React Router, **cette prop n'existe plus**, et il faut donc changer la façon de récupérer l'id de la vidéo.
 
-A l'étape précédente ([D.1. Remplacement des liens de VideoList](#d1-remplacement-des-liens-de-videolist)) nous avons configuré les composants `<Link>` de nos `VideoThumbnail` pour pointer vers des URLs du type `"/videos/:id"`. Cela signifie que lorsqu'on clique sur ces liens, un paramètre nommé `"id"` est calculé par React Router en fonction de l'URL (_si l'URL est `"/videos/2"`, le paramètre `"id"` vaudra `2`_).
+A l'étape précédente ([C.1. Remplacement des liens de VideoList](#c1-remplacement-des-liens-de-videolist)) nous avons configuré les composants `<Link>` de nos `VideoThumbnail` pour pointer vers des URLs du type `"/videos/:id"`. Cela signifie que lorsqu'on clique sur ces liens, un paramètre nommé `"id"` est calculé par React Router en fonction de l'URL (_si l'URL est `"/videos/2"`, le paramètre `"id"` vaudra `2`_).
 
 Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https://reactrouter.com/docs/en/main/hooks/use-params) fourni par React Router.
 
