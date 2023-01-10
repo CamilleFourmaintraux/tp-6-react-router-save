@@ -43,7 +43,7 @@ export default function VideoForm({ navigate }) {
 			</label>
 			<input required type="text" id="thumbnail" ref={thumbnailInput} />
 			<button type="submit" disabled={isLoading}>
-				{!isLoading ? 'Envoyer' : 'Loading...'}
+				{!isLoading ? 'Envoyer' : 'Envoi en cours...'}
 			</button>
 		</form>
 	);

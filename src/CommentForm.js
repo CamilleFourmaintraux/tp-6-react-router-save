@@ -5,7 +5,7 @@ export default function CommentForm({ onSubmit }) {
 	const [content, setContent] = useState('');
 	function handleInputChange(event) {
 		event.preventDefault();
-		setContent(event.target.value);
+		setContent(event.target.value.replace(/angular/i, 'React'));
 	}
 
 	// gestion du submit
@@ -30,7 +30,7 @@ export default function CommentForm({ onSubmit }) {
 				disabled={isLoading}
 				placeholder="Ajouter un commentaire public"
 			/>
-			<button type="submit" disabled={isLoading}>
+			<button type="submit" disabled={isLoading || content.length <= 2}>
 				{!isLoading ? 'Envoyer' : 'Envoi en cours...'}
 			</button>
 		</form>
