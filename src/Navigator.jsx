@@ -12,6 +12,7 @@ export default function Navigator() {
 	function navigate(newPage, newParams = {}) {
 		setState({ currentPage: newPage, params: newParams });
 	}
+
 	switch (currentPage) {
 		case 'list':
 			return <VideoList navigate={navigate} params={params} />;

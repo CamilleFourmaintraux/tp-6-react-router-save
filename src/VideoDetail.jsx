@@ -1,17 +1,17 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CommentForm from './CommentForm';
 import CommentRenderer from './CommentRenderer';
 
 export default function VideoDetail({ navigate, params: { id } }) {
+	// gestion des infos de la vidéo
 	const [video, setVideo] = useState(null);
 	const [comments, setComments] = useState([]);
-	const player = useRef(null);
-
 	useEffect(() => {
 		fetchDetail();
 		fetchComments();
 	}, [id]);
 
+	// appels AJAX
 	function fetchDetail() {
 		fetch(`http://localhost:8080/api/videos/${id}`)
 			.then(response => response.json())
@@ -39,9 +39,20 @@ export default function VideoDetail({ navigate, params: { id } }) {
 		}).then(fetchComments);
 	}
 
+	// gestion player
+	const videoRef = useRef(null);
+	function handlePlayClick() {
+		videoRef.current.play();
+	}
+	function handlePauseClick() {
+		videoRef.current.pause();
+	}
+
+	// premier render sans vidéo
 	if (!video) {
 		return <div className="videoDetail is-loading"></div>;
 	}
+	// render suivants avec une vidéo renseignée dans le state
 	const { title, description, file, likes, dislikes } = video;
 	return (
 		<div className="videoDetail">
@@ -53,10 +64,10 @@ export default function VideoDetail({ navigate, params: { id } }) {
 				height="400"
 				controls
 				src={'./uploads/' + file}
-				ref={player}
+				ref={videoRef}
 			></video>
-			<button onClick={() => player.current.play()}>play</button>
-			<button onClick={() => player.current.pause()}>pause</button>
+			<button onClick={handlePlayClick}>play</button>
+			<button onClick={handlePauseClick}>pause</button>
 			<header>
 				<h1>{title}</h1>
 				<div className="likesContainer">
