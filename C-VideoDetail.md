@@ -37,7 +37,7 @@ Puisqu'on est passé maintenant à React Router, **cette prop n'existe plus**, e
 
 A l'étape précédente ([C.1. Remplacement des liens de VideoList](#c1-remplacement-des-liens-de-videolist)) nous avons configuré les composants `<Link>` de nos `VideoThumbnail` pour pointer vers des URLs du type `"/videos/:id"`. Cela signifie que lorsqu'on clique sur ces liens, un paramètre nommé `"id"` est calculé par React Router en fonction de l'URL (_si l'URL est `"/videos/2"`, le paramètre `"id"` vaudra `2`_).
 
-Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https://reactrouter.com/docs/en/main/hooks/use-params) fourni par React Router.
+Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https://reactrouter.com/en/main/hooks/use-params) fourni par React Router.
 
 1. **Récupérez l'id de la vidéo demandée grâce au hook [`useParams()`](https://reactrouter.com/docs/en/main/hooks/use-params)** (_cf. pdf du cours_)
 
