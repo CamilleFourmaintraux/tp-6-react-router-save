@@ -8,7 +8,7 @@ export default function VideoList({ navigate }) {
 	useEffect(() => {
 		fetch('http://localhost:8080/api/videos')
 			.then(response => response.json())
-			.then(data => setVideos(data));
+			.then(setVideos);
 	}, []);
 
 	const classNames = `videoList ${videos?.length ? '' : 'is-loading'}`;
