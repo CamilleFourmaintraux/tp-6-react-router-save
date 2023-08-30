@@ -49,7 +49,7 @@ export default function VideoDetail({ navigate, params: { id } }) {
 	}
 
 	// premier render sans vidéo
-	if (!video  || id != video.id) {
+	if (!video || id != video.id) {
 		return <div className="videoDetail is-loading"></div>;
 	}
 	// render suivants avec une vidéo renseignée dans le state
