@@ -19,7 +19,7 @@ Tout ça s'explique par le fait que notre page html charge tout ces fichiers CSS
 <script type="module" src="src/app.jsx"></script>
 ```
 Quand vous accédez à http://localhost:8000/videos/2, le navigateur va aller chercher les css et js **en relatif** dans un sous-dossier `/videos` : \
-par exemple, pour le `app.jsx`, le navigateur va faire une requête vers http://localhost:8000/videos/src/app.bundle.js (_notez le sous-dossier `/videos/` en plein milieu de l'URL_)
+par exemple, pour le `app.jsx`, le navigateur va faire une requête vers http://localhost:8000/videos/src/app.jsx (_notez le sous-dossier `/videos/` en plein milieu de l'URL_)
 
 Or comme on l'a dit tout à l'heure, sur le serveur il n'y a pas de dossier `/videos/src/`, ni de dossiers `/videos/css/` ou `/videos/images/`, la commande `npm start` traite du coup toutes ces requêtes (_icon, css, et js_) comme des **erreurs 404** !
 
