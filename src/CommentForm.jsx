@@ -1,23 +1,22 @@
 import { useState } from 'react';
 
-export default function CommentForm({ onSubmit }) {
+export default function CommentForm({ onSubmit, isLoading }) {
 	// gestion de la valeur saisie
 	const [content, setContent] = useState('');
 	function handleInputChange(event) {
 		event.preventDefault();
-		setContent(event.target.value.replace(/angular/i, 'React'));
+		const inputValue = event.target.value;
+		// grâce au système de composant contrôlé,
+		// on peut modifier la valeur saisie par l'utilisateur en live :
+		const sanitizedValue = inputValue.replace(/angular/i, 'React');
+		setContent(sanitizedValue);
 	}
 
 	// gestion du submit
-	const [isLoading, setIsLoading] = useState(false);
 	function handleSubmit(event) {
 		event.preventDefault();
-		setIsLoading(true);
-		const newComment = { content };
-		onSubmit(newComment).then(() => {
-			setIsLoading(false);
-			setContent('');
-		});
+		const newComment = { content }; // raccourci pour { content: content }
+		onSubmit(newComment).then(() => setContent(''));
 	}
 
 	return (
@@ -30,8 +29,12 @@ export default function CommentForm({ onSubmit }) {
 				disabled={isLoading}
 				placeholder="Ajouter un commentaire public"
 			/>
-			<button type="submit" disabled={isLoading || content.length <= 2}>
-				{!isLoading ? 'Envoyer' : 'Envoi en cours...'}
+			<button
+				type="submit"
+				className={isLoading && 'is-loading'}
+				disabled={isLoading || content.length <= 2}
+			>
+				Envoyer
 			</button>
 		</form>
 	);

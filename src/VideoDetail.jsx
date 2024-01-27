@@ -4,10 +4,8 @@ import CommentList from './CommentList';
 export default function VideoDetail({ navigate, params: { id } }) {
 	// gestion des infos de la vidéo
 	const [video, setVideo] = useState(null);
-	const [comments, setComments] = useState([]);
 	useEffect(() => {
 		fetchDetail();
-		fetchComments();
 	}, [id]);
 
 	// appels AJAX
@@ -15,11 +13,6 @@ export default function VideoDetail({ navigate, params: { id } }) {
 		fetch(`http://localhost:8080/api/videos/${id}`)
 			.then(response => response.json())
 			.then(setVideo);
-	}
-	function fetchComments() {
-		fetch(`http://localhost:8080/api/videos/${id}/comments`)
-			.then(response => response.json())
-			.then(setComments);
 	}
 	function handleLikeClick() {
 		fetch(`http://localhost:8080/api/videos/${id}/likes`, {
@@ -30,12 +23,6 @@ export default function VideoDetail({ navigate, params: { id } }) {
 		fetch(`http://localhost:8080/api/videos/${id}/dislikes`, {
 			method: 'POST',
 		}).then(fetchDetail);
-	}
-	function handleCommentSubmit(newComment) {
-		return fetch(`http://localhost:8080/api/videos/${id}/comments`, {
-			method: 'POST',
-			body: JSON.stringify(newComment),
-		}).then(fetchComments);
 	}
 
 	// gestion player
@@ -79,7 +66,7 @@ export default function VideoDetail({ navigate, params: { id } }) {
 				</div>
 			</header>
 			{description && <p>{description}</p>}
-			<CommentList />
+			<CommentList video={video} />
 		</div>
 	);
 }
