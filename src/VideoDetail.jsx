@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import CommentForm from './CommentForm';
-import CommentRenderer from './CommentRenderer';
+import CommentList from './CommentList';
 
 export default function VideoDetail({ navigate, params: { id } }) {
 	// gestion des infos de la vidéo
@@ -80,13 +79,7 @@ export default function VideoDetail({ navigate, params: { id } }) {
 				</div>
 			</header>
 			{description && <p>{description}</p>}
-			<aside className="commentList">
-				{comments.length > 0 && <h2>{comments.length} commentaires</h2>}
-				<CommentForm onSubmit={handleCommentSubmit} />
-				{comments.map(comment => (
-					<CommentRenderer comment={comment} key={comment.id} />
-				))}
-			</aside>
+			<CommentList />
 		</div>
 	);
 }
