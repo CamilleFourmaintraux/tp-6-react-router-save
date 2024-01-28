@@ -31,7 +31,7 @@ export default function CommentForm({ onSubmit, isLoading }) {
 			/>
 			<button
 				type="submit"
-				className={isLoading && 'is-loading'}
+				className={isLoading ? 'is-loading' : ''}
 				disabled={isLoading || content.length <= 2}
 			>
 				Envoyer
