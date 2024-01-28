@@ -8,7 +8,5 @@ Dans ce cas ce n'est pas un composant `<Link>` que l'on va utiliser mais **la fo
 
 **Utilisez donc cette fonction `navigate()` pour rediriger l'utilisateur après l'enregistrement d'une vidéo depuis le `VideoForm`.**
 
-## Étape suivante <!-- omit in toc -->
-Si tout fonctionne, vous pouvez passer à l'étape suivante : [E. Deep Linking](E-deeplinking.md)
 
 
