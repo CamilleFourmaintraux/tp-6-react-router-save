@@ -59,7 +59,7 @@ Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https:/
 
 3. **Enfin, toujours dans `VideoDetail`, transformez le `backButton` en un composant `<Link>`** qui permette de retourner à la page liste.
 
-Normalement cette fois c'est bon : vous pouvez naviguer de la page liste vers la page détail et, inversement, de la page détail à la page liste !
+Normalement cette fois, c'est bon : vous pouvez naviguer de la page liste vers la page détail et, inversement, de la page détail à la page liste !
 
 ## Étape suivante <!-- omit in toc -->
 Si tout fonctionne, vous pouvez passer à l'étape suivante : [D. naviguer en programmation : VideoForm](D-VideoForm.md)
