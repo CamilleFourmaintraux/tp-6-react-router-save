@@ -1,6 +1,6 @@
 <img src="images/readme/header.jpg" />
 
-## Objectifs
+## 🎯 Objectifs
 - mettre en place un système de routing
 - naviguer via des liens hypertexte
 - naviguer en programmation
@@ -13,4 +13,3 @@ Pour plus de clarté, les instructions du TP se trouvent dans des fichiers disti
 3. [B. Navigation simple](B-navigation-simple.md)
 4. [C. La navigation vers VideoDetail](C-VideoDetail.md)
 5. [D. naviguer en programmation : VideoForm](D-VideoForm.md)
-6. [E. Le deep linking](E-deeplinking.md)

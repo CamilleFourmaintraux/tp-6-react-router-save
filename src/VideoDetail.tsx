@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import CommentList from './CommentList';
+import { Video } from './types';
+import { PageProps } from './Navigator'; // <-- attention dépendance croisée, VideoDetail <-> Navigator, c'est mal
 
-export default function VideoDetail({ navigate, params: { id } }) {
+export default function VideoDetail({ navigate, params: { id } }: PageProps) {
 	// gestion des infos de la vidéo
-	const [video, setVideo] = useState(null);
+	const [video, setVideo] = useState<Video | null>(null);
 	useEffect(() => {
 		fetchDetail();
 	}, [id]);
@@ -14,6 +16,7 @@ export default function VideoDetail({ navigate, params: { id } }) {
 			.then(response => response.json())
 			.then(setVideo);
 	}
+	// gestion des likes/dislike
 	function handleLikeClick() {
 		fetch(`http://localhost:8080/api/videos/${id}/likes`, {
 			method: 'POST',
@@ -26,12 +29,16 @@ export default function VideoDetail({ navigate, params: { id } }) {
 	}
 
 	// gestion player
-	const videoRef = useRef(null);
+	const videoRef = useRef<HTMLVideoElement>(null);
 	function handlePlayClick() {
-		videoRef.current.play();
+		videoRef.current?.play();
 	}
 	function handlePauseClick() {
-		videoRef.current.pause();
+		videoRef.current?.pause();
+	}
+	// bouton retour
+	function handleBackPress() {
+		navigate('list');
 	}
 
 	// premier render sans vidéo
@@ -42,7 +49,7 @@ export default function VideoDetail({ navigate, params: { id } }) {
 	const { title, description, file, likes, dislikes } = video;
 	return (
 		<div className="videoDetail">
-			<button className="backButton" onClick={() => navigate('list')}>
+			<button className="backButton" onClick={handleBackPress}>
 				&lt; Retour
 			</button>
 			<video
