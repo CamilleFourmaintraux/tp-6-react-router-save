@@ -1,6 +1,6 @@
 <img src="images/readme/header.jpg" />
 
-## Objectifs
+## 🎯 Objectifs
 - mettre en place un système de routing
 - naviguer via des liens hypertexte
 - naviguer en programmation

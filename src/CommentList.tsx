@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import CommentForm from './CommentForm';
 import CommentRenderer from './CommentRenderer';
+import { Comment, NewComment, Video } from './types';
 
-export default function CommentList({ video: { id } }) {
-	const [comments, setComments] = useState([]);
+interface Props {
+	video: Video;
+}
+export default function CommentList({ video: { id } }: Props) {
+	const [comments, setComments] = useState<Comment[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
 	function fetchComments() {
 		setIsLoading(true);
@@ -17,7 +21,7 @@ export default function CommentList({ video: { id } }) {
 		fetchComments();
 	}, [id]);
 
-	function handleSubmit(newComment) {
+	function handleSubmit(newComment: NewComment) {
 		setIsLoading(true);
 		// on return le fetch pour que CommentForm puisse détecter la fin de l'envoi
 		// et vider le formulaire
