@@ -20,9 +20,15 @@ Pour passer de la liste à la page de détail, on va utiliser le composant `<Lin
 		<VideoThumbnail video={video} key={video.id} />
 	)) }
 	```
-2. **Dans le composant `VideoThumbnail` utilisez le composant `<Link>` pour permettre à l'utilisateur, lorsqu'il clique sur une vignette, d'afficher la page détail de la vidéo associée**.
+	> 🚧 _TS va à nouveau remonter une erreur liée au fait que la prop `onClick` de `VideoThumbnail` est obligatoire (conformément à notre `interface Props`). On va régler ça tout de suite._
 
-	> _**NB :** pour connaître la valeur à renseigner dans la prop `to=` du `<Link>`, référez vous à ce que vous avez mis dans le `Navigator` comme route pour le `VideoDetail`._
+2. **Dans le composant `VideoThumbnail` utilisez le composant `<Link>` pour permettre que  lorsqu'on clique sur une vignette notre app affiche la page détail de la vidéo associée**.
+
+	> 💡 _Pour connaître la valeur à renseigner dans la prop `to=` du `<Link>`, référez vous à ce que vous avez mis dans le `Navigator` comme route pour le `VideoDetail`._
+
+	> ℹ️ _Pensez à mettre à jour les props de `VideoThumbnail` (et l'`interface` associée) pour régler l'erreur détectée juste avant._
+
+	> ℹ️ _Normalement vous pouvez corriger les erreurs de typage de VideoList maintenant !_
 
 A ce stade, lorsqu'on clique sur une vignette, la `VideoList` disparaît mais le **`VideoDetail` ne se charge pas correctement**.
 
@@ -39,9 +45,11 @@ A l'étape précédente ([C.1. Remplacement des liens de VideoList](#c1-remplace
 
 Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https://reactrouter.com/en/main/hooks/use-params) fourni par React Router.
 
-1. **Récupérez l'id de la vidéo demandée grâce au hook [`useParams()`](https://reactrouter.com/en/main/hooks/use-params)** (_cf. pdf du cours_)
+1. **Récupérez l'id de la vidéo demandée grâce au hook [`useParams()` (_doc_)](https://reactrouter.com/start/library/url-values)** (_cf. pdf du cours_)
 
-2. **Une fois l'id correctement récupéré, la page de détail se charge enfin ! Mais pas complètement** : en effet le chargement du fichier mp4 de la vidéo échoue :
+	> 💡 _Pensez que les valeurs retournées par `useParams` sont toutes des chaînes de caractères (puisque issues de l'URL courante) par conséquent il faudra le caster en number avec [`parseInt()` (mdn)](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/parseInt) par exemple._
+
+3. **Une fois l'id correctement récupéré, la page de détail se charge enfin ! Mais pas complètement** : en effet le chargement du fichier mp4 de la vidéo échoue :
 
 	<img src="images/readme/video-error.png" >
 
@@ -57,7 +65,9 @@ Pour récupérer ce paramètre, il faut utiliser le hook [`useParams()`](https:/
 
 	<img src="images/readme/screen-01.png" >
 
-3. **Enfin, toujours dans `VideoDetail`, transformez le `backButton` en un composant `<Link>`** qui permette de retourner à la page liste.
+4. **Enfin, toujours dans `VideoDetail`, transformez le `backButton` en un composant `<Link>`** qui permette de retourner à la page liste.
+
+	> ℹ️ _Normalement à ce stade vous pouvez supprimer toutes les props du composant `VideoDetail` et satisfaire enfin TypeScript (pour `VideoDetail` au moins)_
 
 Normalement cette fois, c'est bon : vous pouvez naviguer de la page liste vers la page détail et, inversement, de la page détail à la page liste !
 
