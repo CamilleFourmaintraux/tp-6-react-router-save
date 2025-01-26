@@ -1,9 +1,15 @@
-import { FormEvent, useState } from 'react';
+import { ChangeEvent, FormEvent, useState } from 'react';
+import { NewComment } from './types';
 
-export default function CommentForm({ onSubmit, isLoading }) {
+interface Props {
+	onSubmit: (newComment: NewComment) => Promise<void>;
+	isLoading: boolean;
+}
+
+export default function CommentForm({ onSubmit, isLoading }: Props) {
 	// gestion de la valeur saisie
 	const [content, setContent] = useState('');
-	function handleInputChange(event) {
+	function handleInputChange(event: ChangeEvent<HTMLTextAreaElement>) {
 		event.preventDefault();
 		const inputValue = event.target.value;
 		// grâce au système de composant contrôlé,

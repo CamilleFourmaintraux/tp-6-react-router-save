@@ -1,19 +1,20 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, FormEvent } from 'react';
+import { PageProps } from './Navigator';
 
-export default function VideoForm({ navigate }) {
-	const titleInput = useRef(null),
-		descriptionInput = useRef(null),
-		thumbnailInput = useRef(null);
+export default function VideoForm({ navigate }: PageProps) {
+	const titleInput = useRef<HTMLInputElement>(null),
+		descriptionInput = useRef<HTMLTextAreaElement>(null),
+		thumbnailInput = useRef<HTMLInputElement>(null);
 
 	const [isLoading, setIsLoading] = useState(false);
 
-	function handleSubmit(event) {
+	function handleSubmit(event: FormEvent) {
 		event.preventDefault();
 		setIsLoading(true);
 		const body = JSON.stringify({
-			title: titleInput.current.value,
-			description: descriptionInput.current.value,
-			thumbnail: thumbnailInput.current.value,
+			title: titleInput.current?.value,
+			description: descriptionInput.current?.value,
+			thumbnail: thumbnailInput.current?.value,
 		});
 		fetch(`http://localhost:8080/api/videos`, { method: 'POST', body })
 			.then(response => response.json())
@@ -28,8 +29,8 @@ export default function VideoForm({ navigate }) {
 			<textarea
 				required
 				id="description"
-				cols="30"
-				rows="10"
+				cols={30}
+				rows={10}
 				ref={descriptionInput}
 			></textarea>
 			<label htmlFor="thumbnail">

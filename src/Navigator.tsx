@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import VideoList from './VideoList';
 import VideoDetail from './VideoDetail';
 import VideoForm from './VideoForm';
+import VideoList from './VideoList';
 
 // typage useState
-type PageId = 'list' | 'detail'; // enum des pages autorisées
+type PageId = 'list' | 'detail' | 'form'; // enum des pages autorisées
 interface PageParams {
 	id?: number;
 }

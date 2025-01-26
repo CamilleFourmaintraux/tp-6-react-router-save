@@ -7,7 +7,12 @@ export interface Video {
 	likes: number;
 	dislikes: number;
 }
-export interface Comment {
-	created_at: string;
+// interface utilisée pour le formulaire d'ajout de commentaire
+export interface NewComment {
 	content: string;
+}
+// héritage d'interface avec `extends`
+export interface Comment extends NewComment {
+	id: number;
+	created_at: string;
 }
