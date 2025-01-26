@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FormEvent, useState } from 'react';
 
 export default function CommentForm({ onSubmit, isLoading }) {
 	// gestion de la valeur saisie
@@ -13,7 +13,7 @@ export default function CommentForm({ onSubmit, isLoading }) {
 	}
 
 	// gestion du submit
-	function handleSubmit(event) {
+	function handleSubmit(event: FormEvent) {
 		event.preventDefault();
 		const newComment = { content }; // raccourci pour { content: content }
 		onSubmit(newComment).then(() => setContent(''));
@@ -25,7 +25,7 @@ export default function CommentForm({ onSubmit, isLoading }) {
 				value={content}
 				onChange={handleInputChange}
 				name="content"
-				rows="2"
+				rows={2}
 				disabled={isLoading}
 				placeholder="Ajouter un commentaire public"
 			/>
