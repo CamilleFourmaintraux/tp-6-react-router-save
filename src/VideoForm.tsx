@@ -1,5 +1,6 @@
 import { useState, useRef, FormEvent } from 'react';
 import { PageProps } from './Navigator';
+import { Video } from './types';
 
 export default function VideoForm({ navigate }: PageProps) {
 	const titleInput = useRef<HTMLInputElement>(null),
@@ -18,7 +19,7 @@ export default function VideoForm({ navigate }: PageProps) {
 		});
 		fetch(`http://localhost:8080/api/videos`, { method: 'POST', body })
 			.then(response => response.json())
-			.then(({ id }) => navigate('detail', { id }));
+			.then(({ id }: Video) => navigate('detail', { id }));
 	}
 
 	return (
